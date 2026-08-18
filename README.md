@@ -4,6 +4,8 @@ A highly performant, fully mobile-responsive, type-safe voting system built with
 
 This application features a unique dynamic write-in candidate architecture backed by an explicit chronological tie-breaker engine, local state synchronization persistence, and an isolated, user-preference-retaining Light/Dark theme configuration hook.
 
+Here is a link to my live voting app deployed on Vercel: https://cohort-executive-election-portal.vercel.app/
+
 ---
 
 ## 🛠️ Technology Stack Ecosystem
@@ -211,17 +213,5 @@ This file is the backend controller for your application logic. It handles data 
 *   **Candidate Write-In Text Normalization:** When a voter enters a candidate's name, the code uses regex filters to remove accidental spaces and converts the text layout to standard title case (`"  kosisochukwu  "` converts to `"Kosisochukwu"`). This ensures that typos do not split votes intended for the same candidate.
 *   **Option C Chronological Tie-Breaker Engine:** If multiple candidates finish with the same number of votes, standard sorting loops can cause issues. To solve this, our engine saves a precise millisecond timestamp record (`Date.now()`) for every vote cast. It stores these records in an array for each candidate (`milestones[]`). When a tie occurs, the code compares the exact timestamp when each candidate reached that tied vote count. The candidate who achieved that vote count *first* chronologically wins the higher position!
 
-```typescript
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
-export interface VoteRecord {
-  voterName: string;
-  candidateName: string;
-  timestamp: number;
-}
-
-export interface ElectionState {
-  votes: VoteRecord[];
-  isClosed: boolean;
-}
 
